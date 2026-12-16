@@ -40,13 +40,15 @@ const shots = [
     {
       shots.map((shot) => (
         <figure class="rounded-2xl border-2 border-ink bg-white overflow-hidden shadow-pixel-sm">
-          <img
-            src={shot.src}
-            alt={shot.alt}
-            class="w-full block border-b-2 border-ink"
-            loading="lazy"
-          />
-          <figcaption class="px-3 py-2.5 text-xs text-ink-soft text-center">
+          <div class="aspect-[320/696] bg-cream">
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              class="w-full h-full object-contain"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-3 py-2.5 text-xs text-ink-soft text-center border-t-2 border-ink">
             {shot.caption}
           </figcaption>
         </figure>
