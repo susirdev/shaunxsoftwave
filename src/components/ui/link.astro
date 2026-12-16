@@ -3,7 +3,7 @@ interface Props {
   href: string;
   size?: "md" | "lg";
   block?: boolean;
-  style?: "outline" | "primary" | "inverted" | "muted";
+  style?: "outline" | "primary" | "inverted" | "muted" | "amber";
   class?: string;
   [x: string]: any;
 }
@@ -18,15 +18,18 @@ const {
 } = Astro.props;
 
 const sizes = {
-  lg: "px-5 py-2.5",
+  lg: "px-6 py-3",
   md: "px-4 py-2",
 };
 
 const styles = {
-  outline: "bg-white border-2 border-black hover:bg-gray-100 text-black ",
-  primary: "bg-black text-white hover:bg-gray-800  border-2 border-transparent",
-  inverted: "bg-white text-black   border-2 border-transparent",
-  muted: "bg-gray-100 hover:bg-gray-200   border-2 border-transparent",
+  outline:
+    "bg-transparent border-2 border-ink hover:bg-ink hover:text-cream text-ink",
+  primary: "bg-ink text-cream hover:bg-ink/85 border-2 border-ink",
+  inverted: "bg-cream text-ink hover:bg-white border-2 border-transparent",
+  muted: "bg-cream-deep hover:bg-cream-deep/70 border-2 border-transparent",
+  amber:
+    "bg-amber text-ink hover:bg-amber-deep border-2 border-ink shadow-pixel-sm hover:translate-x-[1px] hover:translate-y-[1px] active:shadow-none",
 };
 ---
 
@@ -34,11 +37,11 @@ const styles = {
   href={href}
   {...rest}
   class:list={[
-    "rounded-sm text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200",
+    "rounded-md text-center text-sm font-medium transition focus-visible:ring-2 ring-offset-2 ring-amber",
     block && "w-full",
     sizes[size],
     styles[style],
     className,
   ]}
-  ><slot />
-</a>
+  ><slot /></a
+>

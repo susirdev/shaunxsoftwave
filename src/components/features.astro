@@ -4,66 +4,66 @@ import { Icon } from "astro-icon/components";
 
 const features = [
   {
-    title: "Bring Your Own Framework",
+    title: "双程揭晓",
     description:
-      "Build your site using React, Svelte, Vue, Preact, web components, or just plain ol' HTML + JavaScript.",
-    icon: "bx:bxs-briefcase",
+      "航班和列车是同级入口。一个号码，两条真实路线，先看一眼再决定记住哪一条。",
+    icon: "bx:bxs-plane",
   },
   {
-    title: "100% Static HTML, No JS",
+    title: "真实数据，全程离线",
     description:
-      "Astro renders your entire page to static HTML, removing all JavaScript from your final build by default.",
-    icon: "bx:bxs-window-alt",
+      "35 万多条常飞航线、近 1.2 万趟列车都随 App 安装。揭晓在本机完成，不发送你的号码和日期。",
+    icon: "bx:bx-data",
   },
   {
-    title: "On-Demand Components",
+    title: "地图把路线走一遍",
     description:
-      "Need some JS? Astro can automatically hydrate interactive components when they become visible on the page.  ",
-    icon: "bx:bxs-data",
+      "飞机或列车从起点走到终点，途经的站点依次亮起，最后拉远看整条路。开启减弱动态效果时直接显示全程。",
+    icon: "bx:bx-map-alt",
   },
   {
-    title: "Broad Integration",
+    title: "机票和火车票，一起收好",
     description:
-      "Astro supports TypeScript, Scoped CSS, CSS Modules, Sass, Tailwind, Markdown, MDX, and any other npm packages.",
-    icon: "bx:bxs-bot",
+      "手动记下座位、席别、票价和备注，按月份整理。火车票支持中途上下车的区间，跨日按北京时间。",
+    icon: "bx:bx-receipt",
   },
   {
-    title: "SEO Enabled",
-    description:
-      "Automatic sitemaps, RSS feeds, pagination and collections take the pain out of SEO and syndication. It just works!",
-    icon: "bx:bxs-file-find",
+    title: "一张卡片，发给同行的人",
+    description: "把揭晓结果做成一张分享卡片，保存到相册或直接发给朋友。",
+    icon: "bx:bx-share-alt",
   },
   {
-    title: "Community",
+    title: "你的数据，只留在你的手机",
     description:
-      "Astro is an open source project powered by hundreds of contributors making thousands of individual contributions.",
-    icon: "bx:bxs-user",
+      "没有账号，没有广告，没有第三方统计。开启 iCloud 同步时，记录只进你自己的私有数据库。",
+    icon: "bx:bx-lock-alt",
   },
 ];
 ---
 
-<div class="mt-16 md:mt-0">
-  <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">
-    Everything you need to start a website
-  </h2>
-  <p class="text-lg mt-4 text-slate-600">
-    Astro comes batteries included. It takes the best parts of state-of-the-art
-    tools and adds its own innovations.
-  </p>
-</div>
+<section id="features" class="mt-24 scroll-mt-24">
+  <div>
+    <h2 class="text-3xl lg:text-4xl font-bold lg:tracking-tight">
+      一个日子，一次揭晓
+    </h2>
+    <p class="text-lg mt-3 text-ink-soft max-w-2xl">
+      命运之旅只做一件事：把这个日子和真实的班表对上，再让你把它记下来。
+    </p>
+  </div>
 
-<div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-16">
-  {
-    features.map((item) => (
-      <div class="flex gap-4 items-start">
-        <div class="mt-1 bg-black rounded-full  p-2 w-8 h-8 shrink-0">
-          <Icon class="text-white" name={item.icon} />
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 mt-10 gap-5">
+    {
+      features.map((item) => (
+        <div class="rounded-xl border border-ink/10 bg-white/70 p-6 hover:border-ink/30 transition">
+          <div class="bg-ink rounded-lg p-2.5 w-10 h-10 flex items-center justify-center">
+            <Icon class="text-amber w-5 h-5" name={item.icon} />
+          </div>
+          <h3 class="mt-4 font-semibold text-lg">{item.title}</h3>
+          <p class="mt-2 text-ink-soft leading-relaxed text-[15px]">
+            {item.description}
+          </p>
         </div>
-        <div>
-          <h3 class="font-semibold text-lg">{item.title}</h3>{" "}
-          <p class="text-slate-500 mt-2 leading-relaxed">{item.description}</p>
-        </div>
-      </div>
-    ))
-  }
-</div>
+      ))
+    }
+  </div>
+</section>

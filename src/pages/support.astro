@@ -1,0 +1,124 @@
+---
+import Container from "@/components/container.astro";
+import Sectionhead from "@/components/sectionhead.astro";
+import Layout from "@/layouts/Layout.astro";
+import Link from "@/components/ui/link.astro";
+import { Icon } from "astro-icon/components";
+
+const faqs = [
+  {
+    q: "某天查不到列车，怎么办？",
+    a: "分三种情况：全国本来就没有这个号码的车次；有这个车，但选的那天不开（会提示下一趟是哪天，可以一键改日期）；选的日期超出时刻表覆盖范围（会提示时刻表排到哪天，更新后能查更晚的日子）。也可以改用「按车次查找」。",
+  },
+  {
+    q: "查到的航班航线，为什么那天不一定飞？",
+    a: "航班数据记录的是每个航班号「通常」飞哪两个机场，没有日期和时刻，所以界面标为「常飞航线」。它由爱好者社区根据无线电记录整理，个别航线可能已经过时。",
+  },
+  {
+    q: "火车票的日期用什么时区？",
+    a: "一律按北京时间判断。跨日车次、中途上下车的区间都会按当天时刻表核对；保存的是你乘车区间的快照。",
+  },
+  {
+    q: "数据多久更新一次？",
+    a: "随 App 版本更新。列车时刻表一份大约覆盖三个月，超出覆盖范围后 App 会提示；建议每隔一个季度更新一次 App。",
+  },
+  {
+    q: "换手机会丢数据吗？",
+    a: "默认行程只保存在本机。开启「iCloud 同步」后，机票与火车票会存进你自己 Apple 账户的私有数据库，换设备时可以恢复，开发者读不到这些内容。",
+  },
+  {
+    q: "「命运之旅」听起来像占卜，它是吗？",
+    a: "不是。日期只用来得出一个号码，号码之后的航班、列车、时刻、站点都是真实存在的班次记录。App 里不预测、不评判，也不卖票。",
+  },
+];
+---
+
+<Layout
+  title="支持"
+  description="命运之旅的支持页面：常见问题、数据说明与联系方式 support@shaunx.me。由 Shaun Software 出品。"
+>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">支持与联系</Fragment>
+      <Fragment slot="desc">用着不顺手，或者查不到某趟车，都欢迎来信。</Fragment>
+    </Sectionhead>
+
+    <div class="grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-14 max-w-5xl mx-auto mt-14">
+      <div>
+        <div class="rounded-2xl border-2 border-ink bg-white/70 p-6 shadow-pixel-sm">
+          <h2 class="font-semibold text-lg">写信给我们</h2>
+          <a
+            href="mailto:support@shaunx.me"
+            class="mt-3 inline-flex items-center gap-2 text-lg font-semibold hover:underline decoration-amber decoration-4 underline-offset-4"
+          >
+            <Icon name="bx:bx-envelope" class="w-5 h-5" />
+            support@shaunx.me
+          </a>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+            附带日期、车次或航班号、一张截图，会让问题查起来快很多。一般在一两天内回复。
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-ink/10 bg-white/50 p-6 mt-5">
+          <h2 class="font-semibold text-lg">出品方</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+            命运之旅由 <strong class="text-ink">Shaun Software</strong> 出品。
+            开发者：Shaun He、Gloridust（Ethan Zou，
+            <a
+              href="https://endpage.net"
+              target="_blank"
+              rel="noopener"
+              class="underline decoration-amber decoration-2 underline-offset-2"
+              >endpage.net</a
+            >）。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs text-ink-faint">
+            <a href="/privacy" class="hover:text-ink transition">隐私政策</a>
+            <span>·</span>
+            <a href="/data" class="hover:text-ink transition">数据来源与许可</a>
+            <span>·</span>
+            <a href="/#features" class="hover:text-ink transition">功能一览</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-semibold text-lg mb-2">常见问题</h2>
+        <div class="divide-y divide-ink/10 border-y border-ink/10">
+          {
+            faqs.map((f) => (
+              <details class="group py-4">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-medium">
+                  <span>{f.q}</span>
+                  <Icon
+                    name="bx:bx-chevron-down"
+                    class="w-5 h-5 shrink-0 text-ink-faint transition group-open:rotate-180"
+                  />
+                </summary>
+                <p class="mt-3 text-[15px] leading-relaxed text-ink-soft">
+                  {f.a}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+        <p class="mt-6 text-sm text-ink-faint">
+          没有找到答案？直接写邮件，说明你的 iPhone 机型、系统版本和 App
+          版本号即可。
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-20 mx-auto max-w-5xl rounded-2xl bg-ink text-cream p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl font-bold">它还在上架路上。</h2>
+        <p class="mt-2 text-cream/60">
+          命运之旅 1.0.0 正在做上架前的最后检查。想提前了解、或者有问题要问，直接来信就好。
+        </p>
+      </div>
+      <Link href="mailto:support@shaunx.me" style="amber" class="shrink-0 justify-center">
+        写信给我们
+      </Link>
+    </div>
+  </Container>
+</Layout>

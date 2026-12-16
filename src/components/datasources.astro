@@ -1,0 +1,72 @@
+---
+import { Icon } from "astro-icon/components";
+import Link from "@/components/ui/link.astro";
+
+const sources = [
+  {
+    name: "VRS standing-data",
+    detail: "航班号 → 常飞航线",
+    license: "CC0 1.0",
+    href: "https://github.com/vradarserver/standing-data",
+  },
+  {
+    name: "中国铁路 GTFS（Jeremy Gao）",
+    detail: "列车时刻表",
+    license: "CC BY 4.0",
+    href: "https://github.com/wensimehrp/chinese-railway-gtfs",
+  },
+  {
+    name: "OpenStreetMap",
+    detail: "车站坐标",
+    license: "ODbL 1.0",
+    href: "https://www.openstreetmap.org/copyright",
+  },
+  {
+    name: "OurAirports",
+    detail: "机场资料",
+    license: "公有领域",
+    href: "https://ourairports.com/data/",
+  },
+];
+---
+
+<section class="mt-24">
+  <div
+    class="rounded-2xl border-2 border-ink bg-cream-deep/60 p-6 md:p-10"
+  >
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold">数据来自公开的班表，不是算命。</h2>
+        <p class="mt-2 text-ink-soft max-w-xl">
+          航班结果是这个号码常飞的航线，不保证某天执飞；列车按北京时间核对社区整理的时刻表，实际以 12306
+          为准。命运之旅不出售机票或车票。
+        </p>
+      </div>
+      <Link href="/data" size="md" style="outline" class="shrink-0 justify-center">
+        数据来源与许可
+      </Link>
+    </div>
+
+    <div class="perforated mt-6 pt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {
+        sources.map((s) => (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener"
+            class="group rounded-lg border border-ink/10 bg-white/60 px-4 py-3 hover:border-ink/30 transition"
+          >
+            <div class="flex items-center gap-1.5 text-xs text-ink-faint">
+              <Icon name="bx:bx-link-external" class="w-3.5 h-3.5" />
+              {s.license}
+            </div>
+            <div class="mt-1 text-sm font-semibold group-hover:underline">
+              {s.name}
+            </div>
+            <div class="text-xs text-ink-soft">{s.detail}</div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "选一个日子",
+    desc: "生日、纪念日都行。它只在本机使用，不会发送到任何地方。",
+  },
+  {
+    n: "02",
+    title: "得到一个号码",
+    desc: "2 月 18 日就是 218，一顿饭的工夫就记住了。",
+  },
+  {
+    n: "03",
+    title: "揭晓两段旅程",
+    desc: "同号的航班与列车同时揭晓，地图把路线从起点走到终点。",
+  },
+];
+---
+
+<section id="how" class="mt-20 scroll-mt-24">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <div>
+      <h2 class="text-3xl lg:text-4xl font-bold lg:tracking-tight">
+        三步，揭晓你的号
+      </h2>
+      <p class="text-lg mt-3 text-ink-soft">
+        这不是占卜，是把一个日期放回真实班表里。
+      </p>
+    </div>
+    <p class="text-sm text-ink-faint md:text-right">
+      航班来自公开航线资料，列车按北京时间核对当天时刻表
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-5 mt-10">
+    {
+      steps.map((s, i) => (
+        <div class="relative rounded-xl border-2 border-ink bg-white/70 p-6">
+          <span class="text-4xl font-bold text-amber leading-none">{s.n}</span>
+          <h3 class="mt-4 font-semibold text-lg">{s.title}</h3>
+          <p class="mt-2 text-ink-soft leading-relaxed">{s.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

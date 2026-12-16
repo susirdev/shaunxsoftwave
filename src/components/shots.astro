@@ -1,0 +1,56 @@
+---
+const shots = [
+  {
+    src: "/shots/reveal-train.gif",
+    alt: "同一个号码 218 揭晓列车 C218，成都东 → 巴中",
+    caption: "同号列车 · C218 成都东 → 巴中",
+  },
+  {
+    src: "/shots/rail.gif",
+    alt: "铁路全程按时刻表，途经每一站",
+    caption: "每一站都按时刻表",
+  },
+  {
+    src: "/shots/sync.gif",
+    alt: "开启 iCloud 同步，记录只进你自己的数据库",
+    caption: "iCloud 同步，走你自己的账户",
+  },
+  {
+    src: "/shots/language.gif",
+    alt: "中文与英文界面切换",
+    caption: "中文 / English，跟随系统",
+  },
+];
+---
+
+<section id="shots" class="mt-24 scroll-mt-24">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <div>
+      <h2 class="text-3xl lg:text-4xl font-bold lg:tracking-tight">
+        长这样
+      </h2>
+      <p class="text-lg mt-3 text-ink-soft">
+        纸感底色、票根边框。所有界面都按系统字体与动态字体排版。
+      </p>
+    </div>
+    <p class="text-sm text-ink-faint md:text-right">界面截图来自 iPhone</p>
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mt-10">
+    {
+      shots.map((shot) => (
+        <figure class="rounded-2xl border-2 border-ink bg-white overflow-hidden shadow-pixel-sm">
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            class="w-full block border-b-2 border-ink"
+            loading="lazy"
+          />
+          <figcaption class="px-3 py-2.5 text-xs text-ink-soft text-center">
+            {shot.caption}
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

@@ -1,53 +1,72 @@
 ---
-import { Picture } from "astro:assets";
-import heroImage from "@/assets/hero.png";
 import Link from "@/components/ui/link.astro";
-import { Icon } from "astro-icon/components";
 ---
 
 <main
-  class="grid lg:grid-cols-2 place-items-center pt-16 pb-8 md:pt-12 md:pb-24">
-  <div class="py-6 md:order-1 hidden md:block">
-    <Picture
-      src={heroImage}
-      alt="Astronaut in the air"
-      widths={[200, 400, 600]}
-      sizes="(max-width: 800px) 100vw, 620px"
-      loading="eager"
-      format="avif"
-    />
-  </div>
+  class="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-8 items-center pt-14 pb-4 md:pt-20"
+>
   <div>
-    <h1
-      class="text-5xl lg:text-6xl xl:text-7xl font-bold lg:tracking-tight xl:tracking-tighter">
-      Marketing website done with Astro
-    </h1>
-    <p class="text-lg mt-4 text-slate-600 max-w-xl">
-      Astroship is a starter template for startups, marketing websites & landing
-      pages.<wbr /> Built with Astro.build and TailwindCSS. You can quickly create
-      any website with this starter.
+    <p
+      class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-3 py-1 text-xs font-medium text-ink-soft"
+    >
+      <span class="inline-block w-2 h-2 rounded-full bg-amber"></span>
+      iOS App · 命运之旅 DestinyFlight
     </p>
-    <div class="mt-6 flex flex-col sm:flex-row gap-3">
-      <Link
-        href="#"
-        href="https://web3templates.com/templates/astroship-starter-website-template-for-astro"
-        target="_blank"
-        class="flex gap-1 items-center justify-center"
-        rel="noopener">
-        <Icon class="text-white w-5 h-5" name="bx:bxs-cloud-download" />
-
-        Download for Free
+    <h1
+      class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight"
+    >
+      把重要的日子，
+      <br />
+      变成一段
+      <span class="relative inline-block">
+        <span
+          class="absolute left-0 right-0 bottom-1 h-3 bg-amber/70 rounded-sm"
+        ></span>
+        <span class="relative">真实的旅程</span>
+      </span>
+    </h1>
+    <p class="mt-6 text-lg leading-relaxed text-ink-soft max-w-xl">
+      选一个生日或纪念日，命运之旅会把它变成一个号码——2 月 18 日就是
+      218，再从离线的真实班表里找出同号航班和列车：MU218 从哪里飞来，C218
+      几点从哪站开出。揭晓后，地图沿着航线或铁路把整条路走一遍。
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <Link href="mailto:support@shaunx.me" style="amber" size="lg" class="flex gap-2 items-center justify-center">
+        上架前先写信给我们
       </Link>
-      <Link
-        size="lg"
-        style="outline"
-        rel="noopener"
-        href="https://github.com/surjithctly/astroship"
-        class="flex gap-1 items-center justify-center"
-        target="_blank">
-        <Icon class="text-black w-4 h-4" name="bx:bxl-github" />
-        GitHub Repo
+      <Link href="#how" style="outline" size="lg" class="justify-center">
+        看看它怎么玩
       </Link>
     </div>
+    <p class="mt-4 text-xs text-ink-faint">
+      1.0.0 · 支持 iPhone · 即将上架 App Store
+    </p>
+  </div>
+
+  <div class="relative flex justify-center lg:justify-end pr-2">
+    <figure
+      class="relative w-64 sm:w-72 rotate-2 rounded-[2rem] border-4 border-ink bg-ink overflow-hidden shadow-pixel"
+    >
+      <img
+        src="/shots/reveal-flight.gif"
+        alt="命运之旅探索页：2 月 18 日揭晓航班与列车"
+        class="w-full block"
+        width="720"
+        height="1560"
+        loading="eager"
+      />
+    </figure>
+    <figure
+      class="hidden sm:block absolute -left-6 bottom-8 -rotate-6 w-40 rounded-2xl border-4 border-ink overflow-hidden shadow-pixel-sm bg-cream"
+    >
+      <img
+        src="/shots/tickets.gif"
+        alt="机票与火车票收进票夹"
+        class="w-full block"
+        width="450"
+        height="975"
+        loading="lazy"
+      />
+    </figure>
   </div>
 </main>

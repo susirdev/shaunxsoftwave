@@ -1,19 +1,70 @@
-<footer class="my-20">
-  <p class="text-center text-sm text-slate-500">
-    Copyright © {new Date().getFullYear()} Astroship. All rights reserved.
-  </p>
-  <!--
-    Can we ask you a favor 🙏
-    Please keep this backlink on your website if possible.
-    or Purchase a commercial license from https://web3templates.com
-  -->
-  <p class="text-center text-xs text-slate-500 mt-1">
-    Made by <a
-      href="https://web3templates.com"
-      target="_blank"
-      rel="noopener"
-      class="hover:underline">
-      Web3Templates
-    </a>
-  </p>
+---
+import Container from "@/components/container.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-ink/10 bg-cream">
+  <Container>
+    <div class="py-14 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <img
+          src="/logo-black.png"
+          alt="Shaun Software"
+          class="h-5 w-auto"
+          width="1718"
+          height="141"
+          loading="lazy"
+        />
+        <p class="mt-5 text-sm leading-relaxed text-ink-soft max-w-xs">
+          一个小软件工作室。<br />做数据留在你自己设备上的 App。
+        </p>
+      </div>
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-ink-faint">
+          命运之旅
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-ink-soft">
+          <li><a href="/#features" class="hover:text-ink transition">功能</a></li>
+          <li><a href="/#shots" class="hover:text-ink transition">截图</a></li>
+          <li><a href="/support" class="hover:text-ink transition">支持与联系</a></li>
+          <li><a href="/privacy" class="hover:text-ink transition">隐私政策</a></li>
+          <li><a href="/data" class="hover:text-ink transition">数据来源与许可</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-ink-faint">
+          联系
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-ink-soft">
+          <li>
+            <a href="mailto:support@shaunx.me" class="hover:text-ink transition"
+              >support@shaunx.me</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://endpage.net"
+              target="_blank"
+              rel="noopener"
+              class="hover:text-ink transition">endpage.net</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div
+      class="perforated py-6 flex flex-col md:flex-row gap-2 md:items-center md:justify-between text-xs text-ink-faint"
+    >
+      <p>© {year} Shaun Software. 保留所有权利。</p>
+      <p>
+        开发者：Shaun He、Gloridust（Ethan Zou，<a
+          href="https://endpage.net"
+          target="_blank"
+          rel="noopener"
+          class="hover:text-ink transition">endpage.net</a
+        >）
+      </p>
+    </div>
+  </Container>
 </footer>
